@@ -87,7 +87,7 @@ Package migrations are not published. Let the application add columns with a for
 
 Dropped: `HasCustomization` and `customize()` (models are plain structs with no per-instance hook; the connection is chosen on the context), the fluent `CustomMigration` (`with`, `afterUp`, `beforeDown`, `down`: package migrations are not published and Laravel Go migrations are forward-only; use your package config or a forward migration), migration lookup by key (list several `db.Migration` values), model guessing from the backtrace, the connection argument, the deprecated `create()` and the "multiple morph calls" guard.
 
-Fixed bugs (PR: not opened):
+Fixed bugs (upstream PRs: [#10](https://github.com/Laragear/MetaModel/pull/10) for the first, [#12](https://github.com/Laragear/MetaModel/pull/12) for the second; PHP docs drift in [#11](https://github.com/Laragear/MetaModel/pull/11)):
 
 - Running the same migration twice no longer throws: the helper keeps no state.
 - An unknown morph type no longer falls back silently to the integer key: `ParseMorph` returns an error and `Columns` panics on an unknown `Morph`.

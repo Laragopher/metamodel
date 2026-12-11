@@ -18,6 +18,8 @@ const (
 	MorphUUID Morph = "uuid"
 	// MorphULID is a ULID key.
 	MorphULID Morph = "ulid"
+	// MorphString is a plain string key.
+	MorphString Morph = "string"
 )
 
 // ParseMorph returns the [Morph] named by kind, ignoring case. An empty text
@@ -31,6 +33,8 @@ func ParseMorph(kind string) (Morph, error) {
 		return MorphUUID, nil
 	case "ulid":
 		return MorphULID, nil
+	case "string":
+		return MorphString, nil
 	}
 
 	return "", &MorphError{Given: kind}
@@ -59,6 +63,8 @@ func (m Morph) columns(t *schema.Blueprint, name string, nullable bool, index []
 		key = t.UUID(name + "_id")
 	case MorphULID:
 		key = t.ULID(name + "_id")
+	case MorphString:
+		key = t.String(name + "_id")
 	default:
 		panic((&MorphError{Given: string(m)}).Error())
 	}

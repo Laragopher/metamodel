@@ -49,6 +49,7 @@ go get github.com/laragopher/metamodel
 | `MorphID` (default) | `""`, `id`, `numeric` | unsigned big integer |
 | `MorphUUID` | `uuid` | UUID |
 | `MorphULID` | `ulid` | ULID |
+| `MorphString` | `string` | string |
 
 `ParseMorph` ignores case and returns an error (`errors.Is(err, metamodel.ErrMorph)`) for any other text, so a package can abort startup on a typo.
 

@@ -14,6 +14,7 @@ func TestParseMorph(t *testing.T) {
 		"": metamodel.MorphID, "id": metamodel.MorphID, "numeric": metamodel.MorphID, "ID": metamodel.MorphID,
 		"uuid": metamodel.MorphUUID, "UUID": metamodel.MorphUUID,
 		"ulid": metamodel.MorphULID, "Ulid": metamodel.MorphULID,
+		"string": metamodel.MorphString, "String": metamodel.MorphString,
 	}
 	for text, want := range cases {
 		got, err := metamodel.ParseMorph(text)
@@ -37,6 +38,7 @@ func TestColumnsPerKind(t *testing.T) {
 	// ulid kinds; it cannot tell apart the two string kinds or the unsigned flag.
 	cases := map[metamodel.Morph]string{
 		metamodel.MorphID: "INTEGER", metamodel.MorphUUID: "varchar", metamodel.MorphULID: "varchar",
+		metamodel.MorphString: "varchar",
 	}
 	for kind, wantID := range cases {
 		t.Run(string(kind), func(t *testing.T) {
@@ -63,6 +65,7 @@ func TestColumnsDefaultIndexName(t *testing.T) {
 func TestNullableColumns(t *testing.T) {
 	ctx := migrate(t, "owned", func(b *schema.Blueprint) {
 		metamodel.MorphULID.NullableColumns(b, "owner", "owned_owner_index")
+		metamodel.MorphString.NullableColumns(b, "label")
 		metamodel.MorphID.Columns(b, "strict")
 	})
 
@@ -74,7 +77,7 @@ func TestNullableColumns(t *testing.T) {
 	for _, column := range columns {
 		nullable[column.Name] = column.Nullable
 	}
-	if !nullable["owner_type"] || !nullable["owner_id"] || nullable["strict_type"] || nullable["strict_id"] {
+	if !nullable["owner_type"] || !nullable["owner_id"] || !nullable["label_type"] || !nullable["label_id"] || nullable["strict_type"] || nullable["strict_id"] {
 		t.Errorf("nullable = %v", nullable)
 	}
 	assertIndex(t, ctx, "owned", "owned_owner_index", []string{"owner_type", "owner_id"})
